@@ -67,7 +67,7 @@ export default function App() {
     ));
   };
    // Add new category
-const _addCategory = (name, color) => {
+const addCategory = (name, color) => {
   const newCategory = {
     id: Date.now(),
     name: name,
@@ -77,7 +77,7 @@ const _addCategory = (name, color) => {
 };
 
 // Delete category
-const _deleteCategory = (id) => {
+const deleteCategory = (id) => {
   setCategories(categories.filter(cat => cat.id !== id));
   // Reset todos with deleted category to first category
   setTodos(todos.map(todo => 
@@ -86,7 +86,7 @@ const _deleteCategory = (id) => {
 };
 
 // Get category by ID
-const _getCategoryById = (id) => {
+const getCategoryById = (id) => {
   return categories.find(cat => cat.id === id);
 };
   const filteredTodos = todos.filter(todo => {
