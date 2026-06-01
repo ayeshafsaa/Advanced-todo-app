@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion} from 'framer-motion';
 import TodoInput from './components/TodoInput';
 import TodoList from './components/TodoList';
 import FilterButtons from './components/FilterButtons';
@@ -67,7 +67,7 @@ export default function App() {
     ));
   };
    // Add new category
-const addCategory = (name, color) => {
+const _addCategory = (name, color) => {
   const newCategory = {
     id: Date.now(),
     name: name,
@@ -77,7 +77,7 @@ const addCategory = (name, color) => {
 };
 
 // Delete category
-const deleteCategory = (id) => {
+const _deleteCategory = (id) => {
   setCategories(categories.filter(cat => cat.id !== id));
   // Reset todos with deleted category to first category
   setTodos(todos.map(todo => 
@@ -86,7 +86,7 @@ const deleteCategory = (id) => {
 };
 
 // Get category by ID
-const getCategoryById = (id) => {
+const _getCategoryById = (id) => {
   return categories.find(cat => cat.id === id);
 };
   const filteredTodos = todos.filter(todo => {
