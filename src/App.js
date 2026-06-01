@@ -66,29 +66,7 @@ export default function App() {
       todo.id === id ? { ...todo, text: newText } : todo
     ));
   };
-   // Add new category
-const _addCategory = (name, color) => {
-  const newCategory = {
-    id: Date.now(),
-    name: name,
-    color: color,
-  };
-  setCategories([...categories, newCategory]);
-};
-
-// Delete category
-const _deleteCategory = (id) => {
-  setCategories(categories.filter(cat => cat.id !== id));
-  // Reset todos with deleted category to first category
-  setTodos(todos.map(todo => 
-    todo.categoryId === id ? { ...todo, categoryId: categories[0].id } : todo
-  ));
-};
-
-// Get category by ID
-const _getCategoryById = (id) => {
-  return categories.find(cat => cat.id === id);
-};
+   
   const filteredTodos = todos.filter(todo => {
     if (filter === 'active') return !todo.completed;
     if (filter === 'completed') return todo.completed;
